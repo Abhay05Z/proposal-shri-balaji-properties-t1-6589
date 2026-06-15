@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - Shri Balaji Properties</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --accent-primary: #6366f1;
+            --accent-secondary: #ec4899;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(99, 102, 241, 0.12);
+            --glass-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.08);
+            --badge-bg: rgba(99, 102, 241, 0.08);
+            --badge-text: #6366f1;
+        }
+
+        .theme-mint {
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --accent-primary: #059669;
+            --accent-secondary: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+            --text-main: #064e3b;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(5, 150, 105, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.08);
+            --badge-bg: rgba(5, 150, 105, 0.08);
+            --badge-text: #059669;
+        }
+
+        .theme-lavender {
+            --bg-primary: #faf5ff;
+            --bg-secondary: #ffffff;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #d946ef;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+            --text-main: #3b0764;
+            --text-muted: #5b21b6;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(139, 92, 246, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.08);
+            --badge-bg: rgba(139, 92, 246, 0.08);
+            --badge-text: #8b5cf6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            z-index: -2;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            background-color: var(--bg-primary);
+            transition: transform 0.3s ease-out;
+            transform: translate3d(0, 0, 0);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 1.25rem 0;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 6rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Accordion */
+        .faq-section {
+            padding: 2rem 0 6rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: border-color 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0 2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 2rem 1.5rem 2rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.25rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* Search Bar & Tabs */
+        .faq-search-wrapper {
+            margin: 0 auto 2.5rem auto;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .faq-search-input {
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.1rem 1.5rem 1.1rem 3.5rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            color: var(--text-main);
+            box-shadow: var(--glass-shadow);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .faq-search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+        }
+
+        .faq-search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .faq-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .faq-tab-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .faq-tab-btn.active, .faq-tab-btn:hover {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .float-maps {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .theme-widget {
+            position: fixed;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 9999px;
+            padding: 0.8rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 1000;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .theme-dot {
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .dot-aurora { background: #6366f1; }
+        .dot-mint { background: #10b981; }
+        .dot-lavender { background: #8b5cf6; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg" id="parallax-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="testimonials.html">Reviews</a></li>
+                    <li><a href="faq.html" class="active">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:07375808046" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>Frequently Asked Questions</h1>
+                <p>Have some doubts? Check out the answers to some of the questions we get asked most often by local clients.</p>
+            </div>
+        </section>
+
+        <!-- FAQ Search & Tabs -->
+        <div class="container">
+            <div class="faq-search-wrapper">
+                <span class="faq-search-icon">🔍</span>
+                <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Search FAQs..." onkeyup="filterFaqSearch()">
+            </div>
+            
+            <div class="faq-tabs">
+                <button class="faq-tab-btn active" onclick="filterFaqCategory('all')">All Questions</button>
+                <button class="faq-tab-btn" onclick="filterFaqCategory('general')">General</button>
+                <button class="faq-tab-btn" onclick="filterFaqCategory('pricing')">Pricing & Costs</button>
+                <button class="faq-tab-btn" onclick="filterFaqCategory('booking')">Bookings</button>
+                <button class="faq-tab-btn" onclick="filterFaqCategory('technical')">Technical & Support</button>
+            </div>
+        </div>
+
+        <section class="faq-section container">
+            <!-- FAQ 1 -->
+            <div class="faq-item" data-category="general">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What areas do you serve?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We primarily operate and serve businesses and individuals residing in Jaipur and nearby regions. Contact us to verify your exact location coverage.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How can I book an appointment?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You can quickly submit an inquiry via our contact page form or click on the persistent call/WhatsApp buttons to initiate a direct chat with our booking desk.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item" data-category="general">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are your business operating hours?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our standard office operates from Monday to Saturday, between 9:00 AM and 6:00 PM. However, we monitor urgent consultation requests on a rolling 24/7 timeline.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item" data-category="pricing">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the estimated cost of your services?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Costs vary based on the specific project scope and complexity. We offer transparent pricing structures and free upfront quotes tailored to your business needs.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item" data-category="pricing">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are there any hidden fees or charges?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely not. We believe in 100% pricing transparency. All costs are itemized and agreed upon before we begin any development or setup work.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I reschedule my appointment?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can reschedule your booking up to 24 hours in advance with no cancellation penalty. Rescheduling can be done via phone call or WhatsApp message.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="faq-item" data-category="technical">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Do you provide a quality guarantee on your executions?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, all our services come with a premium satisfaction guarantee. We stand behind our work and offer complimentary tuning for 30 days post-delivery.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="faq-item" data-category="technical">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do you handle emergency support cases?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>For any critical emergencies, you can call our hotline number directly. Our team prioritizes emergency dispatches to ensure minimal downtime for our clients.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="theme-widget">
+        <div class="theme-dot dot-aurora" onclick="setTheme('aurora')" title="Aurora Glass"></div>
+        <div class="theme-dot dot-mint" onclick="setTheme('mint')" title="Cyber Mint"></div>
+        <div class="theme-dot dot-lavender" onclick="setTheme('lavender')" title="Electric Lavender"></div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Shri Balaji Properties. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:07375808046" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = '';
+            if (theme === 'mint') {
+                document.body.classList.add('theme-mint');
+            } else if (theme === 'lavender') {
+                document.body.classList.add('theme-lavender');
+            }
+            localStorage.setItem('selected-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('selected-theme');
+        if (savedTheme) setTheme(savedTheme);
+
+        const bg = document.getElementById('parallax-bg');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            bg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        let activeCategory = 'all';
+
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            item.classList.toggle('active');
+        }
+
+        function filterFaqCategory(category) {
+            activeCategory = category;
+            
+            // Toggle active tab button
+            const btns = document.querySelectorAll('.faq-tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            if (event) {
+                event.currentTarget.classList.add('active');
+            }
+
+            applyFaqFilters();
+        }
+
+        function filterFaqSearch() {
+            applyFaqFilters();
+        }
+
+        function applyFaqFilters() {
+            const query = document.getElementById('faqSearchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+
+            items.forEach(item => {
+                const questionText = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                const matchesSearch = questionText.includes(query) || answerText.includes(query);
+                
+                const itemCategory = item.getAttribute('data-category');
+                const matchesCategory = activeCategory === 'all' || itemCategory === activeCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                    item.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

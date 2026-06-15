@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Shri Balaji Properties</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --accent-primary: #6366f1;
+            --accent-secondary: #ec4899;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(99, 102, 241, 0.12);
+            --glass-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.08);
+            --badge-bg: rgba(99, 102, 241, 0.08);
+            --badge-text: #6366f1;
+        }
+
+        .theme-mint {
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --accent-primary: #059669;
+            --accent-secondary: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+            --text-main: #064e3b;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(5, 150, 105, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.08);
+            --badge-bg: rgba(5, 150, 105, 0.08);
+            --badge-text: #059669;
+        }
+
+        .theme-lavender {
+            --bg-primary: #faf5ff;
+            --bg-secondary: #ffffff;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #d946ef;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+            --text-main: #3b0764;
+            --text-muted: #5b21b6;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(139, 92, 246, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.08);
+            --badge-bg: rgba(139, 92, 246, 0.08);
+            --badge-text: #8b5cf6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            z-index: -2;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            background-color: var(--bg-primary);
+            transition: transform 0.3s ease-out;
+            transform: translate3d(0, 0, 0);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 1.25rem 0;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 6rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Story */
+        .story {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+        }
+
+        .stat-num {
+            font-size: 2.75rem;
+            font-weight: 850;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-lbl {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 5rem 0;
+            background: rgba(255, 255, 255, 0.4);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            margin: 4rem 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .value-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Timeline Section */
+        .history-timeline {
+            padding: 5rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--glass-border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        .timeline-item {
+            padding: 1rem 3rem;
+            position: relative;
+            background: transparent;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--accent-primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-right {
+            left: 50%;
+        }
+
+        .timeline-right::after {
+            left: -8px;
+        }
+
+        .timeline-content {
+            padding: 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 850;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .team-img-wrapper {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+
+        .team-img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 2rem 1.5rem;
+        }
+
+        .team-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-info p {
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .team-bio {
+            color: var(--text-muted) !important;
+            font-size: 0.85rem !important;
+            line-height: 1.5;
+            font-weight: 400 !important;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                left: 0;
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+            }
+            .timeline-item::after {
+                left: 23px;
+                right: auto;
+            }
+            .timeline-left {
+                text-align: left;
+            }
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .float-maps {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .theme-widget {
+            position: fixed;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 9999px;
+            padding: 0.8rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 1000;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .theme-dot {
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .dot-aurora { background: #6366f1; }
+        .dot-mint { background: #10b981; }
+        .dot-lavender { background: #8b5cf6; }
+
+        @media (max-width: 992px) {
+            .story {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg" id="parallax-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="testimonials.html">Reviews</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:07375808046" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>About Our Company</h1>
+                <p>Learn more about our core philosophy, professional standard of quality, and client-focused commitment in Jaipur.</p>
+            </div>
+        </section>
+
+        <section class="story container">
+            <div class="story-text">
+                <h2>Our Mission & Core Philosophy</h2>
+                <p>We are a dedicated local service provider specializing in Real estate consultant. Our mission is simple: to offer outstanding solutions built with rigorous quality controls and top-tier support.</p>
+                <p>We believe in building long-term trust through honest consultations, direct transparent pricing, and executing our jobs with high precision. We continuously invest in upgrading our skills and technologies to offer the best results to our patrons.</p>
+                <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem;">Work With Us</a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num">100+</div>
+                    <div class="stat-lbl">Clients Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">4.9 ★</div>
+                    <div class="stat-lbl">Google Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-lbl">Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-lbl">Support Availability</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values-section">
+            <div class="container">
+                <div class="page-title" style="padding: 0 0 2rem 0;">
+                    <h2>Our Core Values</h2>
+                    <p>The principles that guide our day-to-day operations and client relationships.</p>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <span class="value-icon">💎</span>
+                        <h3>Uncompromising Quality</h3>
+                        <p>We believe in doing the job right the first time. We use premium grade materials and highly skilled labor.</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🤝</span>
+                        <h3>Absolute Integrity</h3>
+                        <p>No hidden costs, no surprise markups. We communicate project requirements and pricing plans transparently.</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🎯</span>
+                        <h3>Customer Centricity</h3>
+                        <p>Your satisfaction is our primary metric. We adapt our custom execution programs to fit your specific schedule.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="history-timeline container">
+            <div class="page-title" style="padding: 0 0 2rem 0;">
+                <h2>Our Journey</h2>
+                <p>A look back at our growth, milestones, and expansion history in Jaipur.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021</div>
+                        <h3>The Founding</h3>
+                        <p>Started operations with a small crew of dedicated technicians in the heart of Jaipur.</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3>Regional Growth</h3>
+                        <p>Successfully expanded services and onboarded over 50+ commercial and residential clients.</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h3>Tech Integration</h3>
+                        <p>Upgraded our execution systems with automated WhatsApp notifications and instant status updates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team container">
+            <div class="page-title" style="padding: 0 0 2rem 0;">
+                <h2>Meet Our Leadership</h2>
+                <p>The experienced professionals leading our custom service delivery teams.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Executive Director">
+                    </div>
+                    <div class="team-info">
+                        <h3>Rajesh Kumar</h3>
+                        <p>Founder & Director</p>
+                        <p class="team-bio">15+ years of operational experience overseeing quality standards and client relations.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Operations Manager">
+                    </div>
+                    <div class="team-info">
+                        <h3>Priya Sharma</h3>
+                        <p>Operations Head</p>
+                        <p class="team-bio">Manages local coordination, query verification, and support desk ticketing systems.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Technical lead">
+                    </div>
+                    <div class="team-info">
+                        <h3>Amit Patel</h3>
+                        <p>Technical Lead</p>
+                        <p class="team-bio">Supervises on-site custom setups, quality audits, and safety compliance programs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="theme-widget">
+        <div class="theme-dot dot-aurora" onclick="setTheme('aurora')" title="Aurora Glass"></div>
+        <div class="theme-dot dot-mint" onclick="setTheme('mint')" title="Cyber Mint"></div>
+        <div class="theme-dot dot-lavender" onclick="setTheme('lavender')" title="Electric Lavender"></div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Shri Balaji Properties. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:07375808046" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = '';
+            if (theme === 'mint') {
+                document.body.classList.add('theme-mint');
+            } else if (theme === 'lavender') {
+                document.body.classList.add('theme-lavender');
+            }
+            localStorage.setItem('selected-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('selected-theme');
+        if (savedTheme) setTheme(savedTheme);
+
+        const bg = document.getElementById('parallax-bg');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            bg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+    </script>
+</body>
+</html>

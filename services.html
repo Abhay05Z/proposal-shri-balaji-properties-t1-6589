@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Shri Balaji Properties</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --accent-primary: #6366f1;
+            --accent-secondary: #ec4899;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(99, 102, 241, 0.12);
+            --glass-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.08);
+            --badge-bg: rgba(99, 102, 241, 0.08);
+            --badge-text: #6366f1;
+        }
+
+        .theme-mint {
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --accent-primary: #059669;
+            --accent-secondary: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+            --text-main: #064e3b;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(5, 150, 105, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.08);
+            --badge-bg: rgba(5, 150, 105, 0.08);
+            --badge-text: #059669;
+        }
+
+        .theme-lavender {
+            --bg-primary: #faf5ff;
+            --bg-secondary: #ffffff;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #d946ef;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+            --text-main: #3b0764;
+            --text-muted: #5b21b6;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(139, 92, 246, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.08);
+            --badge-bg: rgba(139, 92, 246, 0.08);
+            --badge-text: #8b5cf6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            z-index: -2;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            background-color: var(--bg-primary);
+            transition: transform 0.3s ease-out;
+            transform: translate3d(0, 0, 0);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 1.25rem 0;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 6rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 2rem 0 6rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .price-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.75rem;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-secondary);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: bold;
+        }
+
+        .price-btn {
+            width: 100%;
+        }
+
+        /* Service Process Steps */
+        .process-section {
+            padding: 6rem 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .process-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 3rem 2.25rem;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .process-number {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+        }
+
+        .process-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .process-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Banner CTA */
+        .cta-banner {
+            padding: 5rem 0;
+            background: var(--accent-gradient);
+            color: white;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-banner-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .cta-banner-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .float-maps {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .theme-widget {
+            position: fixed;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 9999px;
+            padding: 0.8rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 1000;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .theme-dot {
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .dot-aurora { background: #6366f1; }
+        .dot-mint { background: #10b981; }
+        .dot-lavender { background: #8b5cf6; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg" id="parallax-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="testimonials.html">Reviews</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:07375808046" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>Specialized Solutions</h1>
+                <p>We pride ourselves on offering bespoke, premium Real estate consultant services designed to exceed standard industry benchmarks in Jaipur.</p>
+            </div>
+        </section>
+
+        <section class="services container">
+            <div class="services-grid">
+                
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Property Sales</h3>
+                <p>Exclusive listings of premium residential homes and high-growth commercial properties.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <div class="service-icon">🔑</div>
+                <h3>Rental Management</h3>
+                <p>End-to-end landlord services, rigorous tenant vetting, and proactive maintenance coordination.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Market Valuation</h3>
+                <p>Comprehensive property evaluation reports utilizing real-time local sales data and historical trends.</p>
+            </div>
+        
+
+            <div class="service-card">
+                <div class="service-icon">💼</div>
+                <h3>Investment Consulting</h3>
+                <p>Strategic advice on property portfolio building, commercial investments, and real estate development.</p>
+            </div>
+        
+            </div>
+        </section>
+
+        <section class="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Transparent Investment Plans</h2>
+                    <p>Select a structured service package designed to fit your unique requirements and goals.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Standard Package</h3>
+                        <div class="price-amount">$199<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Essential service operations</li>
+                            <li>Standard response times</li>
+                            <li>Weekly diagnostic reviews</li>
+                            <li>Basic customer support access</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary price-btn">Get Started</a>
+                    </div>
+
+                    <div class="price-card popular">
+                        <span class="popular-badge">Best Value</span>
+                        <h3>Premium Package</h3>
+                        <div class="price-amount">$399<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>All Standard service features</li>
+                            <li>Priority queue scheduling</li>
+                            <li>Bi-weekly optimization visits</li>
+                            <li>Dedicated project manager</li>
+                            <li>24/7 Premium customer hotline</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary price-btn">Choose Premium</a>
+                    </div>
+
+                    <div class="price-card">
+                        <h3>Custom Enterprise</h3>
+                        <div class="price-amount">Custom<span></span></div>
+                        <ul class="price-features">
+                            <li>Full bespoke service architecture</li>
+                            <li>Immediate support deployment</li>
+                            <li>On-demand technician priority</li>
+                            <li>Unlimited custom consultations</li>
+                            <li>Complete satisfaction warranty</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary price-btn">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process-section container">
+            <div class="page-title" style="padding: 0 0 2rem 0;">
+                <h2>Our Execution Strategy</h2>
+                <p>How we ensure frictionless custom delivery for each and every client project.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We analyze your specific requirements and create a tailored outline plan at no upfront cost.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <h3>Proposal Draft</h3>
+                    <p>We present a transparent pricing program and review layouts before any physical setups start.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <h3>Execution</h3>
+                    <p>Our certified technicians carry out the required work following rigorous industry standards.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">4</div>
+                    <h3>Quality Audit</h3>
+                    <p>We complete final checks and deliver a direct post-execution report to ensure 100% satisfaction.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="cta-banner">
+            <div class="container cta-banner-content">
+                <h2>Ready to Elevate Your Strategy?</h2>
+                <p>Get in touch with our representative in Jaipur to book an priority booking slot today.</p>
+                <a href="contact.html" class="btn btn-secondary" style="background: white; color: var(--accent-primary);">Get Priority Slot</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="theme-widget">
+        <div class="theme-dot dot-aurora" onclick="setTheme('aurora')" title="Aurora Glass"></div>
+        <div class="theme-dot dot-mint" onclick="setTheme('mint')" title="Cyber Mint"></div>
+        <div class="theme-dot dot-lavender" onclick="setTheme('lavender')" title="Electric Lavender"></div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Shri Balaji Properties. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:07375808046" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = '';
+            if (theme === 'mint') {
+                document.body.classList.add('theme-mint');
+            } else if (theme === 'lavender') {
+                document.body.classList.add('theme-lavender');
+            }
+            localStorage.setItem('selected-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('selected-theme');
+        if (savedTheme) setTheme(savedTheme);
+
+        const bg = document.getElementById('parallax-bg');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            bg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Shri Balaji Properties</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --accent-primary: #6366f1;
+            --accent-secondary: #ec4899;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(99, 102, 241, 0.12);
+            --glass-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.08);
+            --badge-bg: rgba(99, 102, 241, 0.08);
+            --badge-text: #6366f1;
+        }
+
+        .theme-mint {
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --accent-primary: #059669;
+            --accent-secondary: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+            --text-main: #064e3b;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(5, 150, 105, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(5, 150, 105, 0.08);
+            --badge-bg: rgba(5, 150, 105, 0.08);
+            --badge-text: #059669;
+        }
+
+        .theme-lavender {
+            --bg-primary: #faf5ff;
+            --bg-secondary: #ffffff;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #d946ef;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+            --text-main: #3b0764;
+            --text-muted: #5b21b6;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(139, 92, 246, 0.15);
+            --glass-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.08);
+            --badge-bg: rgba(139, 92, 246, 0.08);
+            --badge-text: #8b5cf6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            z-index: -2;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            background-color: var(--bg-primary);
+            transition: transform 0.3s ease-out;
+            transform: translate3d(0, 0, 0);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 1.25rem 0;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--accent-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Title section */
+        .page-title {
+            padding: 6rem 0 3rem 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            padding: 2rem 0 6rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .review-card p {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .reviewer-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .rating-stars {
+            color: #f59e0b;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .float-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .float-maps {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        .theme-widget {
+            position: fixed;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 9999px;
+            padding: 0.8rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 1000;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .theme-dot {
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .dot-aurora { background: #6366f1; }
+        .dot-mint { background: #10b981; }
+        .dot-lavender { background: #8b5cf6; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg" id="parallax-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="testimonials.html" class="active">Reviews</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a href="tel:07375808046" class="btn btn-secondary">Call Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>Customer Testimonials</h1>
+                <p>Read authentic feedback and reviews posted by our verified customers on Google Maps.</p>
+            </div>
+        </section>
+
+        <section class="reviews-section container">
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <p>"Absolutely outstanding service. They were highly professional, arrived exactly on schedule, and resolved my problem in minutes. Highly recommend them to anyone in Jaipur!"</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Rahul Sharma</span>
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="reviewer-meta">Local Guide • Google Maps Review</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <p>"Professional, transparent with pricing, and extremely helpful. The team went above and beyond to ensure everything was completed perfectly. Truly a 5-star experience."</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Pooja Patel</span>
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="reviewer-meta">Verified Client • Google Maps Review</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <p>"Superb response times and excellent work. It is refreshing to deal with a business that values client satisfaction so highly. Will definitely use them again."</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Amit Verma</span>
+                        <span class="rating-stars">⭐⭐⭐⭐★</span>
+                        <span class="reviewer-meta">Customer • Google Maps Review</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="theme-widget">
+        <div class="theme-dot dot-aurora" onclick="setTheme('aurora')" title="Aurora Glass"></div>
+        <div class="theme-dot dot-mint" onclick="setTheme('mint')" title="Cyber Mint"></div>
+        <div class="theme-dot dot-lavender" onclick="setTheme('lavender')" title="Electric Lavender"></div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="index.html" class="logo">Shri Balaji Properties</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">View on Google Maps</a></li>
+            </ul>
+            <p>&copy; 2026 Shri Balaji Properties. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:07375808046" class="float-btn float-call" title="Call Business">📞</a>
+        <a href="https://www.google.com/maps/place/Shri+Balaji+Properties/@26.8502572,75.7681501,17z/data=!3m1!4b1!4m6!3m5!1s0x396db5cf8c4e2bbf:0x2ca37190ac854f2c!8m2!3d26.8502572!4d75.7681501!16s%2Fg%2F11r322z4f1?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="float-btn float-maps" title="Open in Google Maps">📍</a>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = '';
+            if (theme === 'mint') {
+                document.body.classList.add('theme-mint');
+            } else if (theme === 'lavender') {
+                document.body.classList.add('theme-lavender');
+            }
+            localStorage.setItem('selected-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('selected-theme');
+        if (savedTheme) setTheme(savedTheme);
+
+        const bg = document.getElementById('parallax-bg');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            bg.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+    </script>
+</body>
+</html>
